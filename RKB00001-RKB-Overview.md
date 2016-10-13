@@ -6,7 +6,7 @@ RKB aims to be a distinct collection of knowledge that may be useful for Minecra
 
 ## How is it organized
 
-Well it is indexed with a serial number and a prefix of "_RKB_". I may skip some numbers if I plan to write one article with that particular number. Reposted article will have a suffix after serial number "_R_". It's planned to write a catalog but I yet don't know how.
+Well it is indexed with a serial number and a prefix of "_RKB_". I may skip some numbers if I plan to write one article with that particular number. Reposted article will have a suffix after serial number "_R_". It's planned to write a catalog but I yet don't know how. Some articles are indexed from 99999 instead of 1 because they are either experimental or WIP.
 
 ## Where will it be posted
 
