@@ -1,0 +1,7 @@
+Some number are occupied by special articles. Here is the details.
+
+* RKB00001 intro
+* RKB00002 catalog
+* RKB00003 todo list
+* RKB00004 this article
+* RKB00005-9 reserved
