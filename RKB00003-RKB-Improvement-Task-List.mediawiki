@@ -1,0 +1,16 @@
+# Migrate from [/Glease/RoverAPI/wiki RoverAPI wiki]
+# Talk about different crafting system.
+# Talk about different researching system.
+# Template pattern in Minecraft modding.
+# Minecraft Forge start up procedure.
+# Minecraft network mechanism
+# DataFix mechanism
+# World data in memory representation form
+# Capabilities
+
+These are rejected topics:
+
+# IEEP - deprecated
+# OpenGL 2D/3D - not a computer graphics expert
+# Anti Cheat - not exposing these details for the goodness of public
+# Software protection - we are open source
