@@ -1,0 +1,107 @@
+<code>ASMDataTable</code>, as it's being called, is a table to store data obtained by analyzing class files with ASM. It is closely related to the ASM mechanism. Modders may use it for meta-programming. A sample usage is forestry plugin discovery.
+
+==Regarding data==
+
+===Source of data===
+
+The data comes from the subtypes of <code>ITypeDiscoverer</code>, namely <code>JarDiscoverer</code> and <code>DirectoryDiscoverer</code>. The <code>ITypeDiscoverer</code> will use the <code>ASMModParser</code>, which uses <code>ModXXXVisitor</code> to visit all the class files in the given classpath entry, that is, a jar or a directory, recursively of course. The underlying data will be sent to the <code>ASMDataTable</code> passed to the <code>ITypeDiscoverer</code> by the Loader.
+
+===What data===
+
+====Annotations====
+
+The data mainly concerns about various annotations on ALMOST EVERYTHING!!! No matter the annotation is on a class, on a interface, on a method, on a constructor (actually ASM treats a method and a constructor in the same way) or on a field, it will all be part of that data. Its type wont't matters, too. Annotations on types, local variables or parameters are not that data though, which can hardly be useful.
+
+====Subclasses that implement a certain interface====
+
+Interestingly, the interfaces will also get recorded and sent to ASMDataTable. FML has some built in functions around ICrashCallable and such.
+
+==How to use <code>ASMDataTable</code>==
+
+===Structure of <code>ASMData</code>===
+
+<code>ASMData</code> has no javadoc but/and its field name is both quite self-explaining and confusing. What may be confusing is that the ASMData class is both used to represent interface data and annotation data. The field <code>annotation</code>, <code>className</code> and <code>objectName</code>'s meanings varys according to the context. 
+
+====If it is annotation data...====
+
+The <code>annotation</code> is the binary name of the annotation class. The <code>className</code> is the binary name of the class that has this annotation. The <code>objectName</code> is the name of the ... uh, object, that has such annotation. That objcet could be a type, a field or a method. <code>annotationInfo</code> field will be a bit complex.
+
+<code>annotationInfo</code> is a <code>String=>Object</code> Map, it's key is the name of attribute of one annotation, its value's type is:
+- If this attribute is a primitive value, then it's its boxed type
+- If this attribute is an annotation, then it's <code>ModAnnotation</code>. Werid class, right? I'll talk about that later.
+- If this attribute is a enum value, then it's its <code>EnumHolder</code>. Yet another werid class. It's an inner class of <code>ModAnnotation</code>.
+- If this attribute is a <code>Class</code>, then it's <code>Class<?></code>.
+- If this attribute is an array of any above types, then it's the corresponding array type.
+- If this attribute is an array of annotation, then it's <code>ModAnnotation[]</code>.
+
+If you still don't understand how to use that map... I have no idea how to teach you that.
+
+====If it is interface data====
+
+The <code>annotation</code> is the **class descriptor** of the interface class, not its fully qualified name. The <code>className</code> is the fully qualified name of the class that has this interface implemented. The <code>objectName</code> and <code>annotationData</code> field will be null.
+
+===Obtaining an instance of <code>ASMDataTable</code>===
+
+The class is very simple and easy to use. However, the only problem is, well, how one can obtain an instance of <code>ASMDataTable</code>. The <code>ASMDataTable</code> is in fact distributed via some <code>FMLStateEvent</code>s. 
+
+====For those who want <code>ASMData</code> early====
+
+The eariest one is <code>FMLConstructionEvent</code>, but yet I have no idea if subscribing that event directly ever works because the state is <code>LoaderState.CONSTRUCTING</code> and your mod class will have probably not yet loaded. You may need a <code>IFMLLoadingPlugin</code> and inject a <code>ModContainer</code> for this because <code>ModContainer</code> has a registerBus method which allow you to register necessary event handlers. Just a side note, the forge team has somehow a convention to using <code>ModContainer</code>s as event handlers.
+
+Here is a simple example:
+
+# Implement a <code>ModContainer</code>
+::This is not a hard task. Just don't be so foolish to build it from scratch just because you need a <code>registerBus()</code> method. Extend <code>DummyModContainer</code> or its subclasses instead.
+# Add it to you <code>IFMLLoadingPlugin </code>
+::Simple. Return null or empty arrays for unwanted methods. 
+#Add <code>IFMLLoadingPlugin</code> to your jar manifest. 
+::Key: <code>FMLCorePlugin</code>
+::Value: fully qualified name of your <code>IFMLLoadingPlugin</code> class
+
+====For ordinary <strike>users</strike> modders====
+
+preInit event has it.
+
+<hr/>
+
+=== The evil of <code>ModAnnotation</code>s and <code>EnumHolder</code>s===
+
+What are they? They are classes that represent an annotation. They could just be seen as a naive version of annotations you get via <code>AnnotatedElement::getAnnotation</code>, but without language intrinsics to support many features. 
+
+- You will have to manually <code>CHECKCAST</code> everything to their proper type. 
+
+- You won't be able to get <code>Class</code> object but some werid strings called _class descriptors_. Sometimes you will get fully qualified names instead. <strike>If you have no ASM experience, or haven't read jvmls and/or jls from cover to cover, or subscribe <code>compiler-dev</code> for a long time you won't even know java has such sort of thingy.</strike> You probably know it because you are developing advanced minecraftforge mods. If not, I suggest you start learning asm and its terminologies.
+
+- You will get <code>EnumHolder</code> if you try to get an enum value, and it's not an instance of <code>Enum</code>.
+
+===All evils come with reasons===
+
+The ASMData is harvested even before mod is constructed. At that time it can't load any mod classes, so it's impossible to use concrete annotation and enum types, or it would bugs.
+
+===What are they?===
+
+<code>ModAnnotation</code> is similiar to the <code>ASMData</code> class.
+{| class="wikitable"
+!ASMData field name 
+!ModAnnotation's way
+|-
+|candidate
+|<nowiki>-</nowiki>
+|-
+|annotationName
+|modAnnotation.asmType.getClassName()
+|-
+|className
+|<nowiki>-</nowiki>
+|-
+|objectName
+|modAnnotation.member
+|-
+|info
+|values(*)
+|}
+\*: Same type, different names.
+
+
+
+EnumHolder is a simple class. The <code>value</code> field is the name of enum constant. The <code>desc</code> field is actually '''class descriptor''', not fully qualified names and can't be directly used in <code>Class::forName</code>, though you won't be using that field because you should know the actual type of that enum so you can just use <code>EnumFoo.class</code> syntax, unless you want to somehow do some validation works.
