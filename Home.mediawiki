@@ -1,3 +1,3 @@
 Welcome to the RKB wiki!
 
-Maybe you can begin with [[RKB-00001 RKB|RKB-00001]] first?
+Maybe you can begin with [[RKB00001 RKB Overview|Overview]] first?
