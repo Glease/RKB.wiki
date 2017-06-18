@@ -76,7 +76,7 @@ What are they? They are classes that represent an annotation. They could just be
 
 ===All evils come with reasons===
 
-The ASMData is harvested even before mod is constructed. At that time it can't load any mod classes, so it's impossible to use concrete annotation and enum types, or it would bugs.
+The ASMData is harvested even before mod is discovered. At that time it can't load any mod classes, so it's impossible to use concrete annotation and enum types, or it would bugs.
 
 ===What are they?===
 
