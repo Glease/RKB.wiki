@@ -24,7 +24,7 @@ Interestingly, the interfaces will also get recorded and sent to ASMDataTable. F
 
 ====If it is annotation data...====
 
-The <code>annotation</code> is the binary name of the annotation class. The <code>className</code> is the binary name of the class that has this annotation. The <code>objectName</code> is the name of the ... uh, object, that has such annotation. That objcet could be a type, a field or a method. <code>annotationInfo</code> field will be a bit complex.
+The <code>annotation</code> is the internal name of the annotation class. The <code>className</code> is the internal name of the class that has this annotation. The <code>objectName</code> is the name of the ... uh, object, that has such annotation. That objcet could be a type, a field or a method. <code>annotationInfo</code> field will be a bit complex.
 
 <code>annotationInfo</code> is a <code>String=>Object</code> Map, it's key is the name of attribute of one annotation, its value's type is:
 - If this attribute is a primitive value, then it's its boxed type
@@ -38,7 +38,7 @@ If you still don't understand how to use that map... I have no idea how to teach
 
 ====If it is interface data====
 
-The <code>annotation</code> is the **class descriptor** of the interface class, not its fully qualified name. The <code>className</code> is the fully qualified name of the class that has this interface implemented. The <code>objectName</code> and <code>annotationData</code> field will be null.
+The <code>annotation</code> is the **class descriptor** of the interface class, not its fully qualified name. The <code>className</code> is the internal name of the class that has this interface implemented. The <code>objectName</code> and <code>annotationData</code> field will be null.
 
 ===Obtaining an instance of <code>ASMDataTable</code>===
 
