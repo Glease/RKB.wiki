@@ -10,7 +10,7 @@ Appearently if you want to port an old mod forward but with NBT data changed, yo
 While the core of the concept is `IDataFixer`, client code actually don't implement it. You will actually use `IFixableData` and `IDataWalker`.
 
 ## `IFixableData`
-`IFixableData` is a combination of two step: identify data to fix and do the actual fix. Generally they are about VERY SPECIFIC DATA FIXES, like sign data fix, UUID storage mechanism change, health change, etc. You will probably only use this. Please refer to [real story](#Real-Story) below on how to use.
+`IFixableData` is a combination of two step: identify data to fix and do the actual fix. Generally they are about VERY SPECIFIC DATA FIXES, like sign data fix, UUID storage mechanism change, health change, etc. You will probably only use this. Please refer to [real story](#real-story) below on how to use.
 
 
 ## `DataVersion` Table
