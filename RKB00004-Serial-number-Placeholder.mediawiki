@@ -4,4 +4,5 @@ Some number are occupied by special articles. Here is the details.
 * RKB00002 catalog
 * RKB00003 todo list
 * RKB00004 this article
-* RKB00005-9 reserved
+* RKB00005 Some miscellaneous info. They are not about one topic but just random segments of interesting forge research by-products.
+* RKB00006-9 reserved
