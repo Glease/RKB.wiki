@@ -4,12 +4,12 @@ In mc 1.9 (or say snapshot 15wXXX) mojang introduced a new concept which the MCP
 Well, it's to fix the data, appearently. There are some changes in the saved nbt format, like UUID is now stored as two longs instead of as a string, which is more space efficient. Mojang wants to move on but not with lots of compatibility code, so here comes the data fixes.
 
 # Uses to the modders
-Appearently if you want to port an old mod forward but with NBT data changed, you can utilize this mechanism. ~~Unfortunately you must use asm to inject your code into the `DataFixesManager::createFixer`~~Uh, maybe you could try retreive the data fixer from MinecraftServer and register necessary stuff? If it works, you should do it before any world is loaded. `FMLServerAboutToStartEvent` is probably a good start.
+Appearently if you want to port an old mod forward but with NBT data changed, you can utilize this mechanism. You could try retreive the data fixer from MinecraftServer and register necessary stuff? If it works, you should do it before any world is loaded. `FMLServerAboutToStartEvent` is probably a good start.
 
 # How to use it
 While the core of the concept is `IDataFixer`, client code actually don't implement it. You will actually use `IFixableData` and `IDataWalker`.
 
-##`IFixableData`
+## `IFixableData`
 `IFixableData` is a combination of two step: identify data to fix and do the actual fix. Generally they are about VERY SPECIFIC DATA FIXES, like sign data fix, UUID storage mechanism change, health change, etc. You will probably only use this. Please refer to [real story](#Real-Story) below on how to use.
 
 
@@ -26,7 +26,11 @@ MC version|Magic number value
 1.8.x or older|no, there is apperantly no DataVersion for that.
 
 ## `IDataWalker`
-`IDataWalker` is a walker desgined to walk a NBTTagCompound inside another NBTTagCompound. Forge doesn't come with a fluid walker (because fluid tank serialization isn't standardized), so if you need to fix some fluid stored in tanks and you know how these tanks are serializing your fluid, you can implement one IDataWalker. **To every modder whose custom fluid tank's serialized form differ from the standard net.minecraftforge.fluids.FluidTank's serialized form: I hereby recommend you to write your IDataWalker for your fluid tank so there will be no need for someone else to write a IDataWalker for you which may be out of sync at any momment.**
+`IDataWalker` is a walker desgined to walk a NBTTagCompound inside another NBTTagCompound. Forge doesn't come with a fluid walker (because fluid tank serialization isn't standardized), so if you need to fix some fluid stored in tanks and you know how these tanks are serializing your fluid, you can implement one IDataWalker. 
+
+**To every modder whose custom fluid tank's serialized form differ from the standard net.minecraftforge.fluids.FluidTank's serialized form (and also happen to see this):** 
+
+**I hereby recommend you to write your IDataWalker for your fluid tank so there will be no need for someone else to write a IDataWalker for you which may be out of sync at any momment.**
 
 ## Real story
 A common problem for many mods porting to 1.9+ is energy api change. No rf, but some other ~~rather werid~~ apis like tesla. All energy stuff needs refreshing its data to a new version. You may just say omg screw it let's get a complete rewrite and push ModAwesome 2 and say goodbye to old cumbersome ModAwesome 1 - may work but there will be an army of black, white, red and green to force you to pick up old content, or later make ModAwesome Legacy. You may also try to publish a convertor to convert all data. The worst case is to carry on and ignore those old data (that's exactly what happens in the 1.5.x -> 1.6.x migration).
