@@ -5,7 +5,7 @@ Forge really lacks of a good document about the jar manifest, which is bad. I de
 
 Value: a list of file names of dependency jars bundled inside the mod jar file. seperated by spaces.
 
-Description: don't use two spaces subsequentially as fml isn't ignoring empty strings. it will yield an ~~warning~~ error but carry on, while some silly players will still bug you with that. I don't really see any one using this attribute. 
+Description: don't use two spaces subsequentially as fml isn't ignoring empty strings. it will yield an ~~warning~~ error but carry on, while some silly players will still bug you with that. I don't really see any one using this attribute. Since 1.12 there will be probably *a lot of* people using it due to [the policy change](http://www.minecraftforge.net/forum/topic/58706-regarding-minecraft-112-and-policy-changes/)
 
 Defaults: no.
 
@@ -21,7 +21,7 @@ Defaults: no, and the mod is not a coremod.
 
 Value: anything or nothing
 
-Description: an identifier whether this is coremod file contains mods too. It could be arbitrary anything to tell FML that as FML only check for its existence, but true is suggested.
+Description: an identifier whether this is coremod file contains mods too. It could be arbitrary anything to tell FML that as FML only check for its existence, but true is suggested. From [this post](http://www.minecraftforge.net/forum/topic/58706-regarding-minecraft-112-and-policy-changes/) we can infer this option will **go away** in minecraft 1.12. 
 
 Defaults: no.
 
