@@ -5,9 +5,9 @@ Forge really lacks of a good document about the jar manifest, which is bad. I de
 
 Value: a list of file names of dependency jars bundled inside the mod jar file. seperated by spaces.
 
-Description: don't use two spaces subsequentially as fml isn't ignoring empty strings. it will yield an ~~warning~~ error but carry on, while some silly players will still bug you with that. I don't really see any one using this attribute. Since 1.12 there will be probably *a lot of* people using it due to [the policy change](http://www.minecraftforge.net/forum/topic/58706-regarding-minecraft-112-and-policy-changes/)
+Description: don't use two spaces subsequentially as fml isn't ignoring empty strings. it will yield an ~~warning~~ error but carry on, while some silly players will still bug you with that. ~~I don't really see any one using this attribute.~~ Since 1.12 there will be probably *a lot of* people using it due to [the policy change](http://www.minecraftforge.net/forum/topic/58706-regarding-minecraft-112-and-policy-changes/). A little note on using this: your ordinary mods have to be shipped inside your coremod instead of reversed, or the coremod won't be discovered.
 
-Defaults: no.
+Defaults: nothing.
 
 ## `FMLCorePlugin`
 
@@ -23,7 +23,7 @@ Value: anything or nothing
 
 Description: an identifier whether this is coremod file contains mods too. It could be arbitrary anything to tell FML that as FML only check for its existence, but true is suggested. From [this post](http://www.minecraftforge.net/forum/topic/58706-regarding-minecraft-112-and-policy-changes/) we can infer this option will **go away** in minecraft 1.12. 
 
-Defaults: no.
+Defaults: nothing.
 
 ## `FMLAT`
 
@@ -31,7 +31,7 @@ Value: AT file name
 
 Description: Define an AT file. Not a list of AT file. AT file should be pu into the `META-INF` dir.
 
-Defaults: no.
+Defaults: nothing.
 
 
 ## `ModSide`
@@ -56,7 +56,7 @@ Value: fully quailfied name of your ITweaker class
 
 Description: -
 
-Defaults: no.
+Defaults: nothing.
 ***
 
 <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>.
