@@ -1,6 +1,6 @@
 Document System properties that forge may use. These are for forge 1.10.1.
 
-##`fml.coreMods.load`
+## `fml.coreMods.load`
 
 - Expected value: comma seperated list of fully qualified name of `IFMLLoadingPlugin`
 
@@ -9,7 +9,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: nothing
 
 
-##`fml.debugAccessTransformer`
+## `fml.debugAccessTransformer`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -18,7 +18,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.debugAPITransformer`
+## `fml.debugAPITransformer`
 
 - Expected value: comma seperated list of fully qualified name of `IFMLLoadingPlugin`
 
@@ -27,7 +27,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.debugClassPatchManager`
+## `fml.debugClassPatchManager`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -36,7 +36,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.debugExit`
+## `fml.debugExit`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -45,7 +45,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.debugNetworkHandshake`
+## `fml.debugNetworkHandshake`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -54,7 +54,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.debugRegistryEntries`
+## `fml.debugRegistryEntries`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -63,7 +63,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.ignoreInvalidMinecraftCertificates`
+## `fml.ignoreInvalidMinecraftCertificates`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -72,7 +72,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.ignorePatchDiscrepancies`
+## `fml.ignorePatchDiscrepancies`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -81,7 +81,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.LogContext`
+## `fml.LogContext`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -90,7 +90,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.modStates`
+## `fml.modStates`
 
 - Expected value: A list of k-v pair (k-v sperator: `=`), seperated by `:` or `;`.
 
@@ -99,7 +99,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: nothing
 
 
-##`fml.noGrab`
+## `fml.noGrab`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -108,7 +108,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.remappingDebug`
+## `fml.remappingDebug`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -117,7 +117,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.remappingDebug.dumpFieldMaps`
+## `fml.remappingDebug.dumpFieldMaps`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -126,7 +126,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.remappingDebug.dumpMethodMaps`
+## `fml.remappingDebug.dumpMethodMaps`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -135,7 +135,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`fml.skipFirstTextureLoad`
+## `fml.skipFirstTextureLoad`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -144,7 +144,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: **true**
 
 
-##`forge.debugBlockSnapshot`
+## `forge.debugBlockSnapshot`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -153,7 +153,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`forge.verboseMissingModelLogging`
+## `forge.verboseMissingModelLogging`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -162,7 +162,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`legacy.debugClassLoading`
+## `legacy.debugClassLoading`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -171,7 +171,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`legacy.debugClassLoadingFiner`
+## `legacy.debugClassLoadingFiner`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
@@ -180,7 +180,7 @@ Document System properties that forge may use. These are for forge 1.10.1.
 - Defaults: false
 
 
-##`legacy.debugClassLoadingSave`
+## `legacy.debugClassLoadingSave`
 
 - Expected value: TRUE | FALSE   --- case insensitive
 
