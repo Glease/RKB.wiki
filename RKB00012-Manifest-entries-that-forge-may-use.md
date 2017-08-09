@@ -5,7 +5,7 @@ Forge really lacks of a good document about the jar manifest, which is bad. I de
 
 Value: a list of file names of dependency jars bundled inside the mod jar file. seperated by spaces.
 
-Description: don't use two spaces subsequentially as fml isn't ignoring empty strings. it will yield an ~~warning~~ error but carry on, while some silly players will still bug you with that. ~~I don't really see any one using this attribute.~~ Since 1.12 there will be probably *a lot of* people using it due to [the policy change](http://www.minecraftforge.net/forum/topic/58706-regarding-minecraft-112-and-policy-changes/). A little note on using this: your ordinary mods have to be shipped inside your coremod instead of reversed, or the coremod won't be discovered.
+Description: don't use two spaces subsequentially as fml isn't ignoring empty strings. it will yield an ~~warning~~ error but carry on, while some silly players will still bug you with that. ~~I don't really see any one using this attribute.~~ Since 1.12 there will be probably *a lot of* people using it due to [the policy change](http://www.minecraftforge.net/forum/topic/58706-regarding-minecraft-112-and-policy-changes/). ~~A little note on using this: your ordinary mods have to be shipped inside your coremod instead of reversed, or the coremod won't be discovered.~~After [commit ee6805](https://github.com/MinecraftForge/MinecraftForge/commit/ee6805397f605c2c30297aa25badd38a59f68ce5) This is no longer valid. Be warned: you still can't bundle a coremod before that commit.
 
 Defaults: nothing.
 
