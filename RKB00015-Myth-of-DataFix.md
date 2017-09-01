@@ -68,7 +68,7 @@ First let's create an `IFixableData`. Because we are porting to 1.10.2, so its v
         
         @Override
         public NBTTagCompound fixTagCompound(NBTTagCompound tag) {
-            if (ModAwesome.MODID.equals(tag.getString("owner")) && tag.hasTag("Energy", NBTIDs.TAG_INT)) {
+            if (tag.getString("id").startsWith(ModAwesome.MODID + ":")) && tag.hasTag("Energy", NBTIDs.TAG_INT)) {
                 NBTTagCompound e = new NBTTagCompound();
                 e.setInteger("MaxCapacity", tag.getInteger("Capacity"));
                 e.setInteger("StoredEnegey", tag.getInteger("Stored"));
@@ -88,6 +88,8 @@ Then register it properly, this has to be done in SidedProxy because it's stored
     Minecraft.getMinecraft().getDataFixer().registerFix(FixTypes.BLOCK_ENTITY, new RF2EUStorage());
 
 Ok, that's it. You may also decide to use singleton but it won't make big differece. 
+
+NOTE: Since a certain forge version you can jsut use FMLCommonHandler.getDataFixer() instead of using a proxy.
 
 You should have noticed the condition clause include two parts, the first part is the magic identifier I decided to place into my mod's te tags. It could also be any other type of tags of any value, just make sure it's unique. The second part is checking whether this te is powered. You could also write a full list of powered tes (which is impractical for large tech mods with *lots* of machines) and check the `id` tag against it.
 
