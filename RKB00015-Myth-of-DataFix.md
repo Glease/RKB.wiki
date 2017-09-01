@@ -90,6 +90,3 @@ Then register it properly, this has to be done in SidedProxy because it's stored
 Ok, that's it. You may also decide to use singleton but it won't make big differece. 
 
 NOTE: Since a certain forge version you can jsut use FMLCommonHandler.getDataFixer() instead of using a proxy.
-
-You should have noticed the condition clause include two parts, the first part is the magic identifier I decided to place into my mod's te tags. It could also be any other type of tags of any value, just make sure it's unique. The second part is checking whether this te is powered. You could also write a full list of powered tes (which is impractical for large tech mods with *lots* of machines) and check the `id` tag against it.
-
