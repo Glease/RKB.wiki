@@ -1,3 +1,6 @@
+# IT SHOULD BE NITICED THAT THIS DOCUMENT IS OUT OF DATE AND NEED A GOOD CLEAN UP.
+
+
 In mc 1.9 (or say snapshot 15wXXX) mojang introduced a new concept which the MCP guys(or whoever provide the name) call it "DataFix". The core of this concept is an interface `IDataFixer` and its sole implementor, `DataFixer`. Other classes in the `net.minecraft.util.datafix` and its sub-packages (not so correct in java, though) are also important.
 
 # Purpose of data fixes
