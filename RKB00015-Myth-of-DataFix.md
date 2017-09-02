@@ -10,14 +10,14 @@ Well, it's to fix the data, appearently. There are some changes in the saved nbt
 Appearently if you want to port an old mod forward but with NBT data changed, you can utilize this mechanism. You could try retreive the data fixer from MinecraftServer and register necessary stuff? If it works, you should do it before any world is loaded. `FMLServerAboutToStartEvent` is probably a good start.
 
 # How to use it
-While the core of the concept is `IDataFixer`, client code actually don't implement it. You will actually use `IFixableData` and `IDataWalker`.
+While the core of the concept is `IDataFixer`, client code actually don't implement it. You will actually use `IFixableData` and `IDataWalker`. 
 
 ## `IFixableData`
 `IFixableData` is a combination of two step: identify data to fix and do the actual fix. Generally they are about VERY SPECIFIC DATA FIXES, like sign data fix, UUID storage mechanism change, health change, etc. You will probably only use this. Please refer to [real story](#real-story) below on how to use.
 
 
-## `DataVersion` Table
-Here is an incomplete list of data version mapping. Any support is on this is welcomed. (I guess the magic number is in fact a serial number of all public builds starting from one or zero, including snapshot)
+## Vanilla `DataVersion` Table
+Here is an incomplete list of vanilla data version mapping. Any support is on this is welcomed. (I guess the magic number is in fact a serial number of all public builds starting from one or zero, including snapshot)
 
 MC version|Magic number value
 ----------|-------------------
@@ -27,6 +27,8 @@ MC version|Magic number value
 1.9.4|184
 1.9|169
 1.8.x or older|no, there is apperantly no DataVersion for that.
+
+However you should use your own mod's version instead of 
 
 ## `IDataWalker`
 `IDataWalker` is a walker desgined to walk a NBTTagCompound inside another NBTTagCompound. Forge doesn't come with a fluid walker (because fluid tank serialization isn't standardized), so if you need to fix some fluid stored in tanks and you know how these tanks are serializing your fluid, you can implement one IDataWalker. 
