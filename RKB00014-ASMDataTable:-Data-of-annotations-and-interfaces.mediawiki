@@ -30,7 +30,7 @@ The <code>annotation</code> is the internal name of the annotation class. The <c
 * If this attribute is a primitive value, then it's its boxed type
 * If this attribute is an annotation, then it's <code>ModAnnotation</code>. Werid class, right? I'll talk about that later.
 * If this attribute is a enum value, then it's its <code>EnumHolder</code>. Yet another werid class. It's an inner class of <code>ModAnnotation</code>.
-* If this attribute is a <code>Class</code>, then it's <code>Class<?></code>.
+* If this attribute is a <code>Class</code>, then it's <code>org.objectweb.asm.Type</code>.
 * If this attribute is an array of any above types, then it's the corresponding array type.
 * If this attribute is an array of annotation, then it's <code>ModAnnotation[]</code>.
 
