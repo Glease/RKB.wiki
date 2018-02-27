@@ -1,0 +1,6 @@
+Welcome to the RKB wiki!
+
+Maybe you can begin with [RKB00001](Overview) first?
+
+![What it takes to make this wiki](https://www.commitstrip.com/wp-content/uploads/2018/02/Strip-La-mine-API-650-finalenglish.jpg)
+Comic source: http://www.commitstrip.com/en/2018/02/26/its-good-to-have-experience/ Credit to CommitStrip.
