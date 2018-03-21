@@ -1,6 +1,6 @@
 Welcome to the RKB wiki!
 
-Maybe you can begin with [RKB00001](Overview) first?
+Maybe you can begin with [RKB00001](RKB00001) first?
 
 ![What it takes to make this wiki](https://www.commitstrip.com/wp-content/uploads/2018/02/Strip-La-mine-API-650-finalenglish.jpg)
 
