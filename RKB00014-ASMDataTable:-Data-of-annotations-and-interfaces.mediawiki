@@ -32,7 +32,7 @@ The <code>annotation</code> is the internal name of the annotation class. The <c
 * If this attribute is a enum value, then it's its <code>EnumHolder</code>. Yet another werid class. It's an inner class of <code>ModAnnotation</code>.
 * If this attribute is a <code>Class</code>, then it's <code>org.objectweb.asm.Type</code>.
 * If this attribute is an array of any above types, then it's the corresponding <code>List<X></code> type.
-* If this attribute is an array of annotation, then it's <code>List&lt;ModAnnotation></code>.
+* If this attribute is an array of annotation, then it's <code>List<ModAnnotation></code>.
 
 If you still don't understand how to use that map... I have no idea how to teach you that.
 
