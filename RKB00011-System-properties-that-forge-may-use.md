@@ -186,6 +186,8 @@ Document System properties that forge may use. These are for forge 1.10.1.
 
 - Description: If true, launchwrapper will save the final transformed classbytes to `./CLASSLOADER_TEMP`, if such directory already exists, it will try appending a number directly to the directory name, ranging from 1 to 10, e.g. `./CLASSLOADER_TEMP1`, `./CLASSLOADER_TEMP2`, ... `./CLASSLOADER_TEMP10` . If all of them exist, launchwrapper will yield a warning and do nothing later on. This is especially useful if your ASM code bugs and you have no idea what went wrong.
 
+  If `legacy.debugClassLoading` is not set to `true` then this will not have an effect
+
     One directory is expected to be used once per run. It should be deleted after one run, no matter it crashed or not.
 
 > I don't know what went wrong with this property, but it seems to be "legacy". Hope it's not removed in a future release.
