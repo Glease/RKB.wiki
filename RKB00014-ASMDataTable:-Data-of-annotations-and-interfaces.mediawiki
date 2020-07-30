@@ -68,9 +68,9 @@ preInit event has it.
 
 What are they? They are classes that represent an annotation. They could just be seen as a naive version of annotations you get via <code>AnnotatedElement::getAnnotation</code>, but without language intrinsics to support many features. 
 
-* You will have to manually <code>CHECKCAST</code> everything to their proper type. 
+* You will have to manually downcast everything to their proper type. 
 
-* You won't be able to get <code>Class</code> object but some werid strings called _class descriptors_. Sometimes you will get fully qualified names instead. <strike>If you have no ASM experience, or haven't read jvmls and/or jls from cover to cover, or subscribe <code>compiler-dev</code> for a long time you won't even know java has such sort of thingy.</strike> You probably know it because you are developing advanced minecraftforge mods. If not, I suggest you start learning asm and its terminologies.
+* You will be getting some werid strings called _class descriptors_ instead of the standard <code>Class</code> object. Sometimes you will even get fully qualified names instead. (Read on to see when)
 
 * You will get <code>EnumHolder</code> if you try to get an enum value, and it's not an instance of <code>Enum</code>.
 
